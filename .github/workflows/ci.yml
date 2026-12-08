@@ -152,12 +152,15 @@ jobs:
         if: steps.sources.outputs.has_sources == 'true'
       - name: Run mutest-swift
         if: steps.sources.outputs.has_sources == 'true'
-        uses: j-khn/mutest-swift/.github/actions/run-mutation-testing@01fcc3495e4ecbf1eb1a56b5fb8836ae6942d583 # v0.3.15
+        uses: j-khn/mutest-swift/.github/actions/run-mutation-testing@51bcfb4ae4ebae62032b994938089cf16b9ed90b # v0.3.16
         env:
           HOME: ${{ runner.temp }}/mutest-home
           SWIFTPM_MODULECACHE_OVERRIDE: ${{ runner.temp }}/swiftpm-module-cache
           CLANG_MODULE_CACHE_PATH: ${{ runner.temp }}/clang-module-cache
         with:
+          # Download the pinned prebuilt binary instead of building mutest-swift. Update both together.
+          prebuilt-version: "0.3.16"
+          prebuilt-sha256: a61ba61a80f9585800d6461e554a715337080a7328225587a0319ba79d1f2297
           project: ${{ runner.temp }}/mutest-swift-project/MutationTestIOSApp.xcodeproj
           project-kind: xcode-project
           scheme: MutationTestIOSApp
